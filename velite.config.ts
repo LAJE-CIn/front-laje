@@ -23,7 +23,12 @@ export default defineConfig({
         jogos: s.array(s.any()).default([]),
         dataPublicacao: s.isodate(),
         dataFim: s.isodate(),
-        tipo: s.enum(['GameJams', 'Jogos de IP', 'Outros']),
+        tipo: s.enum([
+          'GameJams',
+          'Jogos de IP',
+          'Processos Seletivos',
+          'Outros'
+        ]),
         body: s.mdx()
       })
     },
