@@ -23,7 +23,13 @@ export default defineConfig({
         jogos: s.array(s.any()).default([]),
         dataPublicacao: s.isodate(),
         dataFim: s.isodate(),
-        tipo: s.enum(['GameJams', 'Jogos de IP', 'Outros']),
+        tipo: s.enum([
+          'Eventos',
+          'GameJams',
+          'Jogos de IP',
+          'Processos Seletivos',
+          'Outros'
+        ]),
         body: s.mdx()
       })
     },
@@ -55,6 +61,8 @@ export default defineConfig({
     }
   },
   prepare: (collections) => {
+    fs.cpSync('assets', 'public/assets', { recursive: true });
+
     // Indice de eventos:
     // Para que o frontend não precise carregar TUDO na memória
     // Só o necessário para fazer uma busca ou exibir.
