@@ -5,9 +5,8 @@ import PaginaFeed from '@/components/pages/PáginaFeed';
 
 export default async function ColecoesPage() {
   const content = await getEventosOrdenados();
-  const categoriasSorted = Array.from(
-    new Set(content.map((colecao) => colecao.tipo))
-  ).sort();
+  const categoriasEmOrdem = ['Eventos', 'GameJams', 'Processos Seletivos', 'Jogos de IP', 'Outros'];
+  const categoriasFiltradas = categoriasEmOrdem.filter((categoria) => content.some((evento) => evento.tipo === categoria));
   const tiposBusca = ['Nome'];
 
   return (
@@ -15,7 +14,7 @@ export default async function ColecoesPage() {
       nome="Coleções"
       tipos={tiposBusca}
       posts={content}
-      categorias={categoriasSorted}
+      categorias={categoriasFiltradas}
       basePath="/repositorio/colecoes"
     />
   );

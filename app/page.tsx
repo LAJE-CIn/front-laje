@@ -110,32 +110,10 @@ export default function Home() {
                   {'>'}
                 </span>
                 <span>
-                  Jogos da disciplina de Introdução à Programação (IP)
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-green-500 font-black shrink-0">
-                  {'>'}
-                </span>
-                <span>
                   Artigos produzidos pela liga{' '}
                   <span className="text-gray-500 text-base lg:text-lg">
                     (em breve!)
                   </span>
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-green-500 font-black shrink-0">
-                  {'>'}
-                </span>
-                <span>
-                  <Link
-                    href="/membros"
-                    className="hover:text-green-600 transition-colors underline decoration-green-500/40 hover:decoration-green-500"
-                  >
-                    Portal do Membro
-                  </Link>
-                  : procedimentos, regras, formulários e canais internos
                 </span>
               </li>
             </ul>

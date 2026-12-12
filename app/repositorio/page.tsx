@@ -26,7 +26,7 @@ export default async function RepositorioPage() {
     <PageContainer className="flex flex-col gap-10">
       {/* Banner de atalho para as seções principais */}
       <section className="min-h-[60vh] sm:min-h-[70vh] flex flex-col justify-center">
-            <div className="flex flex-col md:flex-row justify-center items-center gap-6 bg-gray-900/90 border-2 border-green-500 rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div className="flex flex-col md:flex-row justify-center items-center gap-6 bg-gray-900 rounded-xl p-6 sm:p-10 shadow-xl">
               <div className="flex flex-col items-center gap-3 w-full md:w-1/2">
                 <BotãoOpção
                   texto={botãoJogo.texto}
