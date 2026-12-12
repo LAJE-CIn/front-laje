@@ -48,7 +48,7 @@ export default async function RepositorioPage() {
                   path={botãoColecoes.path}
                 />
                 <p className="text-gray-300 text-sm sm:text-base text-center max-w-xs font-sans">
-                  Procure por coleções de jogos, gamejams, eventos e IP.
+                  Procure por coleções de jogos, gamejams e eventos.
                 </p>
               </div>
             </div>
