@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "velite",
+    "predev": "velite --clean",
     "dev": "next dev",
-    "prebuild": "velite",
+    "prebuild": "velite --clean",
     "build": "next build",
     "lint": "eslint"
   },
@@ -28,6 +28,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5",
     "velite": "^0.4.0"

@@ -1,13 +1,29 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+import { mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import sharp from 'sharp';
 import { defineConfig, s } from 'velite';
-import fs from 'fs';
+
+const assetBase = '/generated-assets/';
+const sourceBase = '/assets/';
+
+async function writeWebp(source: string, outputDir: string, maxSize: number) {
+  const filename = `optimized/${source}.webp`;
+  const destination = join(outputDir, filename);
+  await mkdir(dirname(destination), { recursive: true });
+  await sharp(join('assets', source))
+    .autoOrient()
+    .resize(maxSize, maxSize, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 85 })
+    .toFile(destination);
+  return `${assetBase}${filename}`;
+}
 
 export default defineConfig({
   root: 'content',
   output: {
     data: '.velite',
     assets: 'public/generated-assets',
-    base: '/generated-assets/',
+    base: assetBase,
     name: '[name]-[hash:6].[ext]',
     clean: true
   },
@@ -60,19 +76,24 @@ export default defineConfig({
       })
     }
   },
-  prepare: (collections) => {
-    fs.cpSync('assets', 'public/assets', { recursive: true });
+  prepare: async (collections, { config }) => {
+    const outputDir = config.output.assets;
+    await writeWebp('backgrounds/laje_pessoas_01.png', outputDir, 1920);
 
-    // Indice de eventos:
-    // Para que o frontend não precise carregar TUDO na memória
-    // Só o necessário para fazer uma busca ou exibir.
-    const indiceEventos = collections.eventos.map(({ body: _, ...p }) => p);
-    fs.writeFileSync(
-      'public/indice-eventos.json',
-      JSON.stringify(indiceEventos)
-    );
+    const urls = new Map<string, string>();
+    for (const items of [collections.eventos, collections.jogos]) {
+      for (const [index, item] of items.entries()) {
+        const source = item.imagem;
+        if (!source.startsWith(sourceBase) || !/\.(png|jpe?g)$/i.test(source)) continue;
 
-    const indiceJogos = collections.jogos.map(({ body: _, ...p }) => p);
-    fs.writeFileSync('public/indice-jogos.json', JSON.stringify(indiceJogos));
+        let url = urls.get(source);
+        if (url === undefined) {
+          url = await writeWebp(source.slice(sourceBase.length), outputDir, 960);
+          urls.set(source, url);
+        }
+        // Velite reuses parsed records across rebuilds, so leave the source record intact.
+        items[index] = { ...item, imagem: url };
+      }
+    }
   }
 });
