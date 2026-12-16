@@ -1,8 +1,12 @@
 // Importações
 
 import { notFound } from 'next/navigation';
-import { getJogo } from '@/lib/content';
+import { getJogo, getJogos } from '@/lib/content';
 import PaginaJogo from '@/components/pages/PáginaJogo';
+
+export async function generateStaticParams() {
+  return (await getJogos()).map(({ slug }) => ({ jogo: slug }));
+}
 
 // Página de detalhe de um jogo
 

@@ -1,5 +1,3 @@
-'use server';
-
 import { getEventosOrdenados } from '@/lib/content';
 import PaginaFeed from '@/components/pages/PáginaFeed';
 

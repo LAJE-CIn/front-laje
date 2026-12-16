@@ -1,8 +1,12 @@
 // Importações
 
 import { notFound } from 'next/navigation';
-import { getEvento } from '@/lib/content';
+import { getEvento, getEventos } from '@/lib/content';
 import PaginaColecao from '@/components/pages/PáginaColecao';
+
+export async function generateStaticParams() {
+  return (await getEventos()).map(({ slug }) => ({ colecao: slug }));
+}
 
 // Página de detalhe de um evento
 

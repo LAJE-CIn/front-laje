@@ -155,7 +155,7 @@ export default function PáginaColecao({ colecao }: PáginaColecaoProps) {
               slug={jogo.slug}
               cover={jogo.imagem}
               nome={jogo.nome}
-              basePath={'../jogos'}
+              basePath="/repositorio/jogos"
             />
           ))}
         </div>

@@ -66,6 +66,15 @@ Confira abaixo nos **Repositórios em Destaque** do GitHub as implementações d
 
 ---
 
+## Build estático
+
+Use Node.js 24. Rode `npm ci` e `npm run build`. O Velite gera os dados
+durante a build, e o Next.js exporta o site para `out/`.
+
+Para testar localmente, rode `python3 -m http.server 8000 --bind 127.0.0.1 --directory out`.
+Em produção, sirva `out/` com o Caddy, usando os `index.html` dos diretórios
+e o `404.html` para erros 404. Não é necessário rodar Node.js ou Docker no servidor.
+
 ## 🏛️ Apoio Institucional
 
 - **Centro de Informática (CIn) — Universidade Federal de Pernambuco (UFPE)**
