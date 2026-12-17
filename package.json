@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "velite --clean",
     "build": "next build",
+    "preview": "http-server out -a 127.0.0.1 -p 8000 -c-1",
     "lint": "eslint"
   },
   "imports": {
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "http-server": "^14.1.1",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5",

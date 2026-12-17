@@ -76,7 +76,7 @@ use o caminho original (por exemplo, `/assets/jogos/topo.png`). O Velite convert
 as capas PNG/JPEG e os fundos usados para WebP durante a build; não é preciso
 versionar os arquivos gerados. SVGs servidos diretamente ficam em `public/`.
 
-Para testar localmente, rode `python3 -m http.server 8000 --bind 127.0.0.1 --directory out`.
+Após a build, rode `npm run preview` e abra <http://127.0.0.1:8000>.
 Em produção, sirva `out/` com o Caddy, usando os `index.html` dos diretórios
 e o `404.html` para erros 404. Não é necessário rodar Node.js ou Docker no servidor.
 
