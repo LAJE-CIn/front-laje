@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import BotãoGamer from '@/components/ui/BotãoGamer';
 import PageContainer from '@/components/shared/PageContainer';
-import laje from './icon.png';
 
 export default function NotFound() {
   return (
@@ -9,8 +8,10 @@ export default function NotFound() {
       <div className="max-w-2xl w-full bg-gray-900/90 border-4 border-green-500 rounded-2xl p-8 md:p-12 shadow-[0_0_30px_rgba(34,197,94,0.3)] flex flex-col items-center gap-6">
         <div className="flex justify-center">
           <Image
-            src={laje}
+            src="/icon.png"
             alt="LAJE"
+            width={400}
+            height={375}
             className="w-24 md:w-32 object-contain bg-black rounded-3xl p-2 border-2 border-green-400"
           />
         </div>

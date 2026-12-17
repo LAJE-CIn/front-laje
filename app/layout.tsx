@@ -21,7 +21,8 @@ const pixelify = Pixelify_Sans({
 
 export const metadata: Metadata = {
   title: 'LAJE',
-  description: 'Liga Acadêmica de Jogos Eletrônicos'
+  description: 'Liga Acadêmica de Jogos Eletrônicos',
+  icons: { icon: { url: '/icon.png', sizes: '400x375', type: 'image/png' } }
 };
 
 export default function RootLayout({

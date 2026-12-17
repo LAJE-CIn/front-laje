@@ -1,54 +1,56 @@
-import 'server-only'; // O conteúdo de #site/content pode ficar bem grande, então tem que ficar contido no server ou na build.
+import 'server-only';
 import { eventos, jogos } from '#site/content';
 import type { Evento, Jogo } from '#site/content';
-export type { Evento, Jogo } from '#site/content';
-export type Conteudo = Evento | Jogo;
 
-export async function getEventosOrdenados() {
-  return Array.from(await getEventos()).sort(
-    (a, b) =>
-      new Date(a.dataPublicacao).getTime() -
-      new Date(b.dataPublicacao).getTime()
+export type CartaoConteudo = Pick<Evento, 'slug' | 'nome' | 'imagem'>;
+export type ResumoConteudo = CartaoConteudo &
+  Pick<Evento, 'dataPublicacao'> &
+  Pick<Partial<Jogo>, 'engine' | 'authors'> & { tipo: string };
+export type JogoDaColecao = CartaoConteudo & { relevancia: number };
+export type Colecao = Omit<Evento, 'jogos'> & { jogos: JogoDaColecao[] };
+
+export function resumirCartao({ slug, nome, imagem }: CartaoConteudo): CartaoConteudo {
+  return { slug, nome, imagem };
+}
+
+export function resumirConteudo(conteudo: Evento | Jogo): ResumoConteudo {
+  return {
+    ...resumirCartao(conteudo),
+    tipo: conteudo.tipo,
+    dataPublicacao: conteudo.dataPublicacao,
+    ...('authors' in conteudo ? { engine: conteudo.engine, authors: conteudo.authors } : {})
+  };
+}
+
+export function getEventosOrdenados() {
+  return eventos.toSorted(
+    (a, b) => Date.parse(a.dataPublicacao) - Date.parse(b.dataPublicacao)
   );
 }
 
-export async function getEventos(): Promise<Evento[]> {
-  return eventos.map(({ ...evento }) => evento);
+export function getEventos(): readonly Evento[] {
+  return eventos;
 }
 
-export async function getEvento(
-  slug: string
-): Promise<(Omit<Evento, 'jogos'> & { jogos: Jogo[] }) | undefined> {
+export function getEvento(slug: string): Colecao | undefined {
   const evento = eventos.find((evento) => evento.slug === slug);
-  if (!evento) {
-    return undefined;
+  if (!evento) return undefined;
+
+  const relacionados: JogoDaColecao[] = [];
+  for (const jogo of jogos) {
+    const vinculo = jogo.eventos.find((relacao) => relacao.slug === slug);
+    if (vinculo) {
+      relacionados.push({ ...resumirCartao(jogo), relevancia: vinculo.relevancia });
+    }
   }
 
-  return {
-    ...evento,
-    jogos: (await getJogos()).filter((jogo) =>
-      jogo.eventos.some((e) => e.slug === slug)
-    )
-  };
+  return { ...evento, jogos: relacionados };
 }
 
-export async function getJogos(): Promise<Jogo[]> {
-  return jogos.map(({ ...jogo }) => jogo);
+export function getJogos(): readonly Jogo[] {
+  return jogos;
 }
 
-export async function getJogo(
-  slug: string,
-  incluirEventos: boolean
-): Promise<(Jogo & { eventosData?: Evento[] }) | undefined> {
-  const jogo = (await getJogos()).find((jogo) => jogo.slug === slug);
-  if (!jogo) return jogo;
-
-  return {
-    ...jogo,
-    eventosData: incluirEventos
-      ? (await getEventos()).filter((evento) =>
-          jogo.eventos.some((e) => e.slug === evento.slug)
-        )
-      : undefined
-  };
+export function getJogo(slug: string): Jogo | undefined {
+  return jogos.find((jogo) => jogo.slug === slug);
 }

@@ -2,13 +2,13 @@
 import ContentContainer from '@/components/shared/ContentContainer';
 import PageContainer from '@/components/shared/PageContainer';
 import BotãoOpção from '@/components/ui/BotãoOpção';
-import { getJogos, getEventosOrdenados } from '@/lib/content';
+import { getJogos, getEventosOrdenados, resumirCartao } from '@/lib/content';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-export default async function RepositorioPage() {
-  const jogos = await getJogos();
-  const colecoes = await getEventosOrdenados();
+export default function RepositorioPage() {
+  const jogos = getJogos().map(resumirCartao);
+  const colecoes = getEventosOrdenados().map(resumirCartao);
 
   const botãoJogo = {
     texto: 'Jogos',
