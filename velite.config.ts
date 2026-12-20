@@ -23,7 +23,13 @@ export default defineConfig({
         jogos: s.array(s.any()).default([]),
         dataPublicacao: s.isodate(),
         dataFim: s.isodate(),
-        tipo: s.enum(['GameJams', 'Jogos de IP', 'Outros']),
+        tipo: s.enum([
+          'Eventos',
+          'GameJams',
+          'Jogos de IP',
+          'Processos Seletivos',
+          'Outros'
+        ]),
         body: s.mdx()
       })
     },
@@ -47,12 +53,16 @@ export default defineConfig({
         body: s.mdx(),
         engine: s.string().trim().toLowerCase().optional(),
         authors: s.array(s.string().trim()).default([]),
-        link: s.string().trim(),
-        repo: s.enum(['git', 'itch'])
+        link: s.string().trim().optional(),
+        repo: s.enum(['git', 'itch']).optional(),
+        github: s.string().trim().optional(),
+        itch: s.string().trim().optional()
       })
     }
   },
   prepare: (collections) => {
+    fs.cpSync('assets', 'public/assets', { recursive: true });
+
     // Indice de eventos:
     // Para que o frontend não precise carregar TUDO na memória
     // Só o necessário para fazer uma busca ou exibir.

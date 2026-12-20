@@ -133,11 +133,6 @@ export default function Footer() {
               &gt; entre <b className="font-bold">em contato</b>
             </p>
             <div className="flex flex-col gap-3 w-fit">
-              <BotãoEmbeed href="#" label="faq" />
-              <BotãoEmbeed
-                href="mailto:laje.rh.cin.ufpe@gmail.com"
-                label="laje rh"
-              />
               <BotãoEmbeed
                 href="mailto:laje@cin.ufpe.br"
                 label="laje@cin.ufpe.br"

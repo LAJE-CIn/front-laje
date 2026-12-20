@@ -1,16 +1,12 @@
 'use server';
 
 import { getEventosOrdenados } from '@/lib/content';
-// Importações
 import PaginaFeed from '@/components/pages/PáginaFeed';
-// Página de eventos
 
-export default async function EventosPage() {
+export default async function ColecoesPage() {
   const content = await getEventosOrdenados();
-  const categorias = Array.from(new Set(content.map((evento) => evento.tipo)));
-
-  const categoriasSorted = categorias.sort();
-
+  const categoriasEmOrdem = ['Eventos', 'GameJams', 'Processos Seletivos', 'Jogos de IP', 'Outros'];
+  const categoriasFiltradas = categoriasEmOrdem.filter((categoria) => content.some((evento) => evento.tipo === categoria));
   const tiposBusca = ['Nome'];
 
   return (
@@ -18,7 +14,7 @@ export default async function EventosPage() {
       nome="Coleções"
       tipos={tiposBusca}
       posts={content}
-      categorias={categoriasSorted}
+      categorias={categoriasFiltradas}
       basePath="/repositorio/colecoes"
     />
   );
