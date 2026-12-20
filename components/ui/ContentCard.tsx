@@ -32,6 +32,8 @@ export default function ContentCard({
         <img
           src={cover}
           alt={nome}
+          loading="lazy"
+          decoding="async"
           onError={() => setImgError(true)}
           className="absolute inset-0 w-full h-full object-cover"
         />

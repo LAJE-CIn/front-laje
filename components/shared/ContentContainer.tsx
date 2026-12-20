@@ -18,13 +18,13 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import ContentCard from '../ui/ContentCard';
-import { Conteudo } from '@/lib/content';
+import type { CartaoConteudo } from '@/lib/content';
 
 // Container de conteúdos
 
 interface ContentContainerProps {
   titulo: string;
-  conteudo: Conteudo[];
+  conteudo: CartaoConteudo[];
   basePath: string;
   defaultExpanded?: boolean;
   defaultPageSize?: number;

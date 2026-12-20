@@ -1,0 +1,82 @@
+name: Static site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Lint (advisory while existing errors are open)
+        run: npm run lint
+        continue-on-error: true
+      - run: npm run build
+      - name: Package static export
+        run: |
+          test -s out/index.html && test -s out/404.html
+          tar -C out -czf site.tar.gz .
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push'
+        with:
+          name: static-site
+          path: site.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: static-site-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: static-site
+      - name: Publish and keep the five newest site releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          head=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo 'Skipping a superseded main build.'
+            exit 0
+          fi
+
+          tag="site-$GITHUB_SHA"
+          if ! gh release view "$tag" --json isDraft,assets \
+            --jq 'select(.isDraft == false) | .assets[] | select(.name == "site.tar.gz") | .name' \
+            | grep -Fx 'site.tar.gz' >/dev/null; then
+            gh release create "$tag" site.tar.gz --target "$GITHUB_SHA" \
+              --prerelease --latest=false --title "Static site $GITHUB_SHA" \
+              --notes "Static export of $GITHUB_SHA."
+          fi
+
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" \
+            | jq -r --arg current "$tag" '
+                [ .[][] | select(.prerelease and (.draft | not))
+                  | select(.tag_name != $current and (.tag_name | test("^site-[0-9a-f]{40}$"))) ]
+                | sort_by(.published_at, .id) | reverse | .[4:][] | .tag_name
+              ' \
+            | while IFS= read -r old_tag; do
+                gh release delete "$old_tag" --cleanup-tag --yes
+              done

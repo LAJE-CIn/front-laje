@@ -1,3 +1,4 @@
+import 'server-only';
 import * as runtime from 'react/jsx-runtime';
 
 // parse the Velite generated MDX code into a React component function

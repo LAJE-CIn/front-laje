@@ -1,7 +1,7 @@
 'use client';
 
 // Importações
-import { Conteudo } from '@/lib/content';
+import type { ResumoConteudo } from '@/lib/content';
 import ContentContainer from '../shared/ContentContainer';
 import PageContainer from '../shared/PageContainer';
 import FilterBox from '../shared/FilterBox';
@@ -19,7 +19,7 @@ type Option = {
 
 interface PaginaFeedProps {
   nome: string;
-  posts: Conteudo[];
+  posts: ResumoConteudo[];
   tipos: string[];
   categorias: string[];
   basePath: string;

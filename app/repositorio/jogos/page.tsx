@@ -1,9 +1,8 @@
 import PaginaFeed from '@/components/pages/PáginaFeed';
-import { getJogos } from '@/lib/content';
+import { getJogos, resumirConteudo } from '@/lib/content';
 
-// Página de eventos
-export default async function JogosPage() {
-  const content = await getJogos();
+export default function JogosPage() {
+  const content = getJogos().map(resumirConteudo);
   const categorias = Array.from(new Set(content.map((evento) => evento.tipo)));
 
   const tiposBusca = ['Nome', 'Engine', 'Autor'];
