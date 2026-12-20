@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./logo.png" alt="LAJE - Liga Acadêmica de Jogos Eletrônicos" width="160" />
+<img src="./public/icon.png" alt="LAJE - Liga Acadêmica de Jogos Eletrônicos" width="160" />
 
 # LAJE — Liga Acadêmica de Jogos Eletrônicos
 ### Centro de Informática • Universidade Federal de Pernambuco (CIn / UFPE)
