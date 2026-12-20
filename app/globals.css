@@ -76,29 +76,12 @@ body {
   .bg-laje {
     position: relative;
     isolation: isolate;
-    background-image: url('/assets/backgrounds/laje_pessoas_01.png');
+    background-image: url('/generated-assets/optimized/backgrounds/laje_pessoas_01.png.webp');
     width: 100%;
     height: 100%;
-  }
-
-  .bg-laje-2 {
-    background-image: url('/assets/backgrounds/laje_pessoas_02.png');
-  }
-
-  .bg-laje,
-  .bg-laje-2 {
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: 100% auto;
-    background-attachment: scroll;
-  }
-
-    @media (min-aspect-ratio: 16/9), (min-width: 1024px) {
-    .bg-laje,
-    .bg-laje-2 {
-      background-size: 100% auto;
-      background-position: center bottom;
-    }
   }
 
   .no-scrollbar::-webkit-scrollbar {

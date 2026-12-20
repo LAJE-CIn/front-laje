@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import laje from './icon.png';
 import BotãoGamer from '@/components/ui/BotãoGamer';
 
 export default function Home() {
@@ -69,8 +68,10 @@ export default function Home() {
           </div>
           <div className="flex justify-center lg:justify-end">
             <Image
-              src={laje}
+              src="/icon.png"
               alt="LAJE"
+              width={400}
+              height={375}
               className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain bg-black rounded-3xl sm:rounded-4xl p-4"
             />
           </div>
@@ -123,8 +124,10 @@ export default function Home() {
           </div>
           <div className="flex justify-center lg:justify-end">
             <Image
-              src={laje}
+              src="/icon.png"
               alt="LAJE"
+              width={400}
+              height={375}
               className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain bg-black rounded-3xl sm:rounded-4xl p-4"
             />
           </div>

@@ -7,7 +7,9 @@ if (!process.env.VELITE_STARTED && isDev) {
 }
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     root: __dirname
   }
