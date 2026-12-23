@@ -194,6 +194,7 @@ export default function ContentContainer({
                   <ContentCard
                     slug={element.slug}
                     cover={element.imagem}
+                    fundoDaCapa={element.fundoDaCapa}
                     nome={element.nome}
                     basePath={basePath}
                   />
@@ -232,6 +233,7 @@ export default function ContentContainer({
                   <ContentCard
                     slug={element.slug}
                     cover={element.imagem}
+                    fundoDaCapa={element.fundoDaCapa}
                     nome={element.nome}
                     basePath={basePath}
                   />

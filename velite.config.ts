@@ -5,6 +5,7 @@ import { defineConfig, s } from 'velite';
 
 const assetBase = '/generated-assets/';
 const sourceBase = '/assets/';
+const fundoDaCapa = s.string().regex(/^#[0-9a-f]{6}$/i).optional();
 
 async function writeWebp(source: string, outputDir: string, maxSize: number) {
   const filename = `optimized/${source}.webp`;
@@ -36,6 +37,7 @@ export default defineConfig({
         slug: s.string(),
         nome: s.string().max(99),
         imagem: s.string(),
+        fundoDaCapa,
         jogos: s.array(s.any()).default([]),
         dataPublicacao: s.isodate(),
         dataFim: s.isodate(),
@@ -56,6 +58,7 @@ export default defineConfig({
         slug: s.string(),
         nome: s.string().trim().max(99),
         imagem: s.string(),
+        fundoDaCapa,
         dataPublicacao: s.isodate(),
         eventos: s
           .array(
@@ -68,7 +71,22 @@ export default defineConfig({
         tipo: s.string().trim().toLowerCase(),
         body: s.mdx(),
         engine: s.string().trim().toLowerCase().optional(),
-        authors: s.array(s.string().trim()).default([]),
+        authors: s
+          .array(
+            s
+              .union([
+                s.string().trim().min(1),
+                s.object({
+                  nome: s.string().trim().min(1),
+                  link: s.string().trim().url().refine((link) => link.startsWith('https://')).optional()
+                })
+              ])
+              .transform((author): { nome: string; link?: string } =>
+                typeof author === 'string' ? { nome: author } : author
+              )
+          )
+          .default([]),
+        inspiracoes: s.array(s.string().trim().min(1)).default([]),
         link: s.string().trim().optional(),
         repo: s.enum(['git', 'itch']).optional(),
         github: s.string().trim().optional(),

@@ -40,11 +40,12 @@ export default function JogosDaColecao({ jogos }: { jogos: JogoDaColecao[] }) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {jogosOrdenados.map(({ slug, imagem, nome }) => (
+        {jogosOrdenados.map(({ slug, imagem, nome, fundoDaCapa }) => (
           <ContentCard
             key={slug}
             slug={slug}
             cover={imagem}
+            fundoDaCapa={fundoDaCapa}
             nome={nome}
             basePath="/repositorio/jogos"
           />

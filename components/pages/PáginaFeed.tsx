@@ -24,6 +24,7 @@ interface PaginaFeedProps {
   categorias: string[];
   basePath: string;
   categoriaTopo?: string;
+  ordenarCategoriasPorQuantidade?: boolean;
   breadcrumbs: React.ReactNode;
 }
 
@@ -34,6 +35,7 @@ export default function PaginaFeed({
   categorias,
   basePath,
   categoriaTopo,
+  ordenarCategoriasPorQuantidade,
   breadcrumbs
 }: PaginaFeedProps) {
   // Opções de filtro
@@ -120,6 +122,13 @@ export default function PaginaFeed({
   const categoriasParaRenderizar = categoriasFiltradas.filter(
     (categoria) => containerPorCategoria[categoria] !== undefined
   );
+
+  if (ordenarCategoriasPorQuantidade) {
+    categoriasParaRenderizar.sort(
+      (a, b) => (containerPorCategoria[b]?.length ?? 0) -
+        (containerPorCategoria[a]?.length ?? 0)
+    );
+  }
 
   return (
     <PageContainer className="flex flex-col gap-5">

@@ -18,6 +18,7 @@ export default function JogosPage() {
       posts={content}
       tipos={tiposBusca}
       categorias={categorias}
+      ordenarCategoriasPorQuantidade
       basePath="/repositorio/jogos"
     />
   );

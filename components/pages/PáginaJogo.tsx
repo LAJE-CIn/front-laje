@@ -48,9 +48,9 @@ export default function PaginaJogo({ jogo, breadcrumbs }: PaginaJogoProps) {
 
       {/* Capa + corpo */}
 
-      <div className="flex flex-col md:flex-row gap-6 border-2 border-black bg-white/50 rounded-xs p-6 shadow-2xl">
+      <div className="grid gap-6 border-2 border-black bg-white/50 rounded-xs p-4 sm:p-6 lg:grid-cols-[20rem_minmax(0,1fr)] shadow-2xl">
         {/* Capa e informações */}
-        <div className="flex flex-col gap-6 ">
+        <div className="flex min-w-0 flex-col gap-6">
           {jogo.imagem &&
             jogo.imagem.trim() !== '' &&
             !jogo.imagem.includes('/assets/mock/') ? (
@@ -60,10 +60,10 @@ export default function PaginaJogo({ jogo, breadcrumbs }: PaginaJogoProps) {
               loading="eager"
               width={320}
               height={208}
-              className="w-full md:w-80 h-52 object-cover border-2 border-black rounded-xs shrink-0"
+              className="w-full sm:max-w-80 h-52 object-cover border-2 border-black rounded-xs shrink-0"
             />
           ) : (
-            <div className="w-full md:w-80 h-52 border-2 border-black rounded-xs shrink-0 overflow-hidden">
+            <div className="w-full sm:max-w-80 h-52 border-2 border-black rounded-xs shrink-0 overflow-hidden">
               <PlaceholderTBD seed={jogo.slug || jogo.nome} />
             </div>
           )}
@@ -72,13 +72,6 @@ export default function PaginaJogo({ jogo, breadcrumbs }: PaginaJogoProps) {
             <h2 className="text-xl md:text-3xl font-bold mb-1">
               Detalhes do projeto:
             </h2>
-
-            {jogo.authors && jogo.authors.length > 0 && (
-              <p className="max-w-sm text-justify leading-relaxed wrap-break-word">
-                <span className="font-semibold">Autores:</span>{' '}
-                {jogo.authors.join(', ')}
-              </p>
-            )}
 
             <p className="w-full wrap-break-word">
               <span className="font-semibold">Gênero:</span> {jogo.tipo}
@@ -89,14 +82,51 @@ export default function PaginaJogo({ jogo, breadcrumbs }: PaginaJogoProps) {
                 <span className="font-semibold">Engine:</span> {jogo.engine}
               </p>
             )}
+
+            {jogo.authors.length > 0 && (
+              <div>
+                <h3 className="font-semibold">Autores:</h3>
+                <ul className="list-disc space-y-1 pl-5 wrap-anywhere">
+                  {jogo.authors.map(({ nome, link }) => (
+                    <li key={nome}>
+                      {link ? (
+                        <a href={link} className="underline underline-offset-4">{nome}</a>
+                      ) : (
+                        nome
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Corpo: descrição + informações + selo do itch.io */}
-        <div className="flex flex-col justify-between flex-1 gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-3">
-            <MDXContent code={jogo.body} components={mdxComponents} />
+            <MDXContent
+              code={jogo.body}
+              components={{
+                ...mdxComponents,
+                h1: ({ children, ...props }: React.ComponentPropsWithoutRef<'h1'>) =>
+                  children === jogo.nome ? null : <h2 {...props}>{children}</h2>
+              }}
+            />
           </div>
+
+          {jogo.inspiracoes.length > 0 && (
+            <section aria-labelledby="inspiracoes" className="flex flex-col gap-2">
+              <h2 id="inspiracoes" className="text-xl font-bold md:text-2xl">Inspirações</h2>
+              <ul role="list" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2 text-lg">
+                {jogo.inspiracoes.map((inspiracao) => (
+                  <li key={inspiracao} className="rounded-xs border border-black/25 px-3 py-2 wrap-anywhere">
+                    {inspiracao}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <hr />
 

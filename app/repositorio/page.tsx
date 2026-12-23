@@ -2,7 +2,7 @@
 import ContentContainer from '@/components/shared/ContentContainer';
 import PageContainer from '@/components/shared/PageContainer';
 import BotãoOpção from '@/components/ui/BotãoOpção';
-import { getJogos, getEventosOrdenados, resumirCartao } from '@/lib/content';
+import { getJogosEmDestaque, getEventosOrdenados, resumirCartao } from '@/lib/content';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata('/repositorio/', 'Repositório', 'Explore os jogos e as coleções do repositório da LAJE (CIn/UFPE).');
 
 export default function RepositorioPage() {
-  const jogos = getJogos().map(resumirCartao);
+  const jogos = getJogosEmDestaque();
   const colecoes = getEventosOrdenados().map(resumirCartao);
 
   const botãoJogo = {
