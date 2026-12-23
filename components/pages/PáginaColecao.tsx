@@ -27,9 +27,10 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'UTC'
 });
 
-export default function PáginaColecao({ colecao }: { colecao: Colecao }) {
+export default function PáginaColecao({ colecao, breadcrumbs }: { colecao: Colecao; breadcrumbs: React.ReactNode }) {
   return (
     <PageContainer className="flex flex-col gap-5">
+      {breadcrumbs}
       {/* Breadcrumb e botão de voltar */}
 
       <div className="flex justify-between items-center">

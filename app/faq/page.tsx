@@ -1,13 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import PageContainer from '@/components/shared/PageContainer';
 import FaqAccordion from '@/components/faq/FaqAccordion';
 import { HelpCircle } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'FAQ - Perguntas Frequentes | LAJE',
-  description:
-    'Tire suas dúvidas sobre a Liga Acadêmica de Jogos Eletrônicos (LAJE), processos seletivos, desenvolvimento de jogos, game jams e parcerias no CIn/UFPE.'
-};
+export const metadata = pageMetadata('/faq/', 'Perguntas frequentes',
+  'Tire suas dúvidas sobre a Liga Acadêmica de Jogos Eletrônicos (LAJE), processos seletivos, desenvolvimento de jogos, game jams e parcerias no CIn/UFPE.');
 
 export default function FaqPage() {
   return (

@@ -1,5 +1,9 @@
 import PaginaFeed from '@/components/pages/PáginaFeed';
 import { getJogos, resumirConteudo } from '@/lib/content';
+import { pageMetadata } from '@/lib/seo';
+import RepositoryBreadcrumbs from '@/components/shared/RepositoryBreadcrumbs';
+
+export const metadata = pageMetadata('/repositorio/jogos/', 'Jogos', 'Conheça os jogos do repositório da LAJE (CIn/UFPE).');
 
 export default function JogosPage() {
   const content = getJogos().map(resumirConteudo);
@@ -9,6 +13,7 @@ export default function JogosPage() {
 
   return (
     <PaginaFeed
+      breadcrumbs={<RepositoryBreadcrumbs section="jogos" />}
       nome="jogos"
       posts={content}
       tipos={tiposBusca}

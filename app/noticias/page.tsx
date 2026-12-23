@@ -1,6 +1,9 @@
 import BotãoGamer from '@/components/ui/BotãoGamer';
 import PageContainer from '@/components/shared/PageContainer';
 import { Newspaper, Wrench } from 'lucide-react';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata('/noticias/', 'Notícias', 'Espaço de notícias da LAJE.');
 
 export default function NoticiasPage() {
   return (
@@ -24,7 +27,7 @@ export default function NoticiasPage() {
         </div>
 
         <p className="text-gray-300 text-base md:text-lg max-w-lg leading-relaxed font-sans">
-          Estamos preparando este espaço para você acompanhar todas as novidades, coberturas de torneios e atualizações do cenário eSports da LAJE.
+          Estamos preparando este espaço para você acompanhar todas as novidades.
         </p>
 
         <div className="mt-4 flex flex-wrap justify-center gap-4">

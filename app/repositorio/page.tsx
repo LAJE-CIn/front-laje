@@ -5,6 +5,9 @@ import BotãoOpção from '@/components/ui/BotãoOpção';
 import { getJogos, getEventosOrdenados, resumirCartao } from '@/lib/content';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata('/repositorio/', 'Repositório', 'Explore os jogos e as coleções do repositório da LAJE (CIn/UFPE).');
 
 export default function RepositorioPage() {
   const jogos = getJogos().map(resumirCartao);

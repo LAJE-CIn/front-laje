@@ -24,6 +24,7 @@ interface PaginaFeedProps {
   categorias: string[];
   basePath: string;
   categoriaTopo?: string;
+  breadcrumbs: React.ReactNode;
 }
 
 export default function PaginaFeed({
@@ -32,7 +33,8 @@ export default function PaginaFeed({
   tipos,
   categorias,
   basePath,
-  categoriaTopo
+  categoriaTopo,
+  breadcrumbs
 }: PaginaFeedProps) {
   // Opções de filtro
   const [pesquisa, setPesquisa] = useState<string>('');
@@ -121,6 +123,7 @@ export default function PaginaFeed({
 
   return (
     <PageContainer className="flex flex-col gap-5">
+      {breadcrumbs}
       {/* Barra de filtro e botão de voltar */}
 
       <div className="flex justify-between items-center">

@@ -1,6 +1,9 @@
 import BotãoGamer from '@/components/ui/BotãoGamer';
 import PageContainer from '@/components/shared/PageContainer';
 import { FileCode, Wrench } from 'lucide-react';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata('/artigos/', 'Artigos', 'Espaço de artigos da LAJE sobre desenvolvimento de jogos.');
 
 export default function ArtigosPage() {
   return (

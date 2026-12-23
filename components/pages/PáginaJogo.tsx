@@ -11,6 +11,7 @@ import type { Jogo } from '#site/content';
 
 interface PaginaJogoProps {
   jogo: Jogo;
+  breadcrumbs: React.ReactNode;
 }
 
 const mdxComponents = {
@@ -28,9 +29,10 @@ const mdxComponents = {
   )
 };
 
-export default function PaginaJogo({ jogo }: PaginaJogoProps) {
+export default function PaginaJogo({ jogo, breadcrumbs }: PaginaJogoProps) {
   return (
     <PageContainer className="flex flex-col gap-5">
+      {breadcrumbs}
       {/* Breadcrumb e botão de voltar */}
 
       <div className="flex justify-between items-center">
