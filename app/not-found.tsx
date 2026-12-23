@@ -33,7 +33,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-4 flex flex-wrap justify-center gap-4">
-          <BotãoGamer href="/" texto="PRESS START (INÍCIO)" />
+          <BotãoGamer href="/" texto="PRESS START" />
         </div>
       </div>
     </PageContainer>
