@@ -156,7 +156,7 @@ export default function Header({ selected }: HeaderProps = {}) {
           <button
             type="button"
             onClick={() => setIsSidebarOpen(true)}
-            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center bg-black text-green-300 clip-botao transition-all duration-200 ease-in-out lg:hover:scale-105 hover:cursor-pointer active:opacity-80 lg:active:scale-95 focus:outline-none focus:ring-2 focus:ring-green-400 sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 touch-manipulation z-50 [&>*]:pointer-events-none"
+            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center bg-gray-900 text-green-300 clip-botao transition-all duration-200 ease-in-out lg:hover:scale-105 hover:cursor-pointer active:opacity-80 lg:active:scale-95 focus:outline-none focus:ring-2 focus:ring-green-400 sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 touch-manipulation z-50 [&>*]:pointer-events-none"
             aria-label="Abrir menu de navegação"
             aria-expanded={isSidebarOpen}
             aria-controls="mobile-navigation"

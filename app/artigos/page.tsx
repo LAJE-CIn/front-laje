@@ -16,14 +16,11 @@ export default function ArtigosPage() {
 
         <div className="flex flex-col gap-2">
           <span className="text-yellow-400 font-mono text-sm tracking-widest uppercase">
-            [ WORK IN PROGRESS ]
+            [ EM BREVE ]
           </span>
           <h1 className="text-3xl md:text-5xl font-black text-white tracking-wider">
             Artigos
           </h1>
-          <h2 className="text-lg md:text-xl text-green-300 font-medium">
-            Em Desenvolvimento
-          </h2>
         </div>
 
         <p className="text-gray-300 text-base md:text-lg max-w-lg leading-relaxed font-sans">
@@ -31,7 +28,7 @@ export default function ArtigosPage() {
         </p>
 
         <div className="mt-4 flex flex-wrap justify-center gap-4">
-          <BotãoGamer href="/" texto="PRESS START (INÍCIO)" />
+          <BotãoGamer href="/" texto="PRESS START" />
         </div>
       </div>
     </PageContainer>
