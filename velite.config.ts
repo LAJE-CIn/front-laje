@@ -97,6 +97,8 @@ export default defineConfig({
   prepare: async (collections, { config }) => {
     const outputDir = config.output.assets;
     await writeWebp('backgrounds/laje_pessoas_01.png', outputDir, 1920);
+    await writeWebp('backgrounds/lajesite-Prancheta 4-poster.png', outputDir, 1920);
+    await writeWebp('backgrounds/Prancheta 2@2x.png', outputDir, 1920);
 
     const urls = new Map<string, string>();
     for (const items of [collections.eventos, collections.jogos]) {

@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import BotãoGamer from '@/components/ui/BotãoGamer';
+import poster from '../public/generated-assets/optimized/backgrounds/lajesite-Prancheta 4-poster.png.webp';
+import prancheta2 from '../public/generated-assets/optimized/backgrounds/Prancheta 2@2x.png.webp'
 
 export default function Home() {
   return (
@@ -29,12 +30,22 @@ export default function Home() {
         id="sobre"
         className="flex p-6 md:p-10 min-h-screen justify-center items-center"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6 lg:gap-12 max-w-6xl w-full px-4 sm:px-text 6">
-          <div className="flex flex-col gap-6 md:gap-8 text-left">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
-              Quem somos?
-            </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6 lg:gap-12 max-w-6xl w-full px-4 sm:px-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-left md:col-start-1 md:row-start-1">
+            Quem somos?
+          </h2>
 
+          <div className="flex justify-center lg:justify-end md:col-start-2 md:row-start-1 md:row-span-3">
+            <Image
+              src={prancheta2}
+              alt="LAJE"
+              width={400}
+              height={375}
+              className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain bg-green-300 rounded-3xl sm:rounded-4xl p-2"
+            />
+          </div>
+
+          <div className="flex flex-col gap-6 md:gap-8 text-left md:col-start-1 md:row-start-2">
             <p className="text-base sm:text-lg lg:text-xl font-sans leading-relaxed text-justify">
               Fundada em novembro de 2025 e oficialmente estabelecida em
               dezembro do mesmo ano, a LAJE (Liga Acadêmica de Jogos
@@ -61,19 +72,10 @@ export default function Home() {
               contando com a orientação dos professores Geber Ramalho e Giordano
               Cabral.
             </p>
-
-            <div className="mt-2 flex justify-center sm:justify-start">
-              <BotãoGamer href="#site" texto="CONTINUE"></BotãoGamer>
-            </div>
           </div>
-          <div className="flex justify-center lg:justify-end">
-            <Image
-              src="/icon.png"
-              alt="LAJE"
-              width={400}
-              height={375}
-              className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain bg-black rounded-3xl sm:rounded-4xl p-4"
-            />
+
+          <div className="mt-2 flex justify-center sm:justify-start md:col-start-1 md:row-start-3">
+            <BotãoGamer href="#site" texto="CONTINUE"></BotãoGamer>
           </div>
         </div>
       </div>
@@ -84,52 +86,53 @@ export default function Home() {
         className="flex p-6 md:p-10 min-h-screen justify-center items-center"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-16 max-w-6xl w-full px-4 sm:px-6">
-          <div className="flex flex-col gap-6 md:gap-8">
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-left leading-tight">
-              Aqui você pode encontrar...
-            </h3>
-            <ul className="flex flex-col gap-4 lg:gap-6 text-lg lg:text-xl xl:text-2xl font-sans">
-              <li className="flex items-start gap-3">
-                <span className="text-green-500 font-black shrink-0">
-                  {'>'}
-                </span>
-                <span>
-                  Últimas notícias da liga{' '}
-                  <span className="text-gray-500 text-base lg:text-lg">
-                    (em breve!)
-                  </span>
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-green-500 font-black shrink-0">
-                  {'>'}
-                </span>
-                <span>Todos os jogos e eventos que a LAJE esteve presente</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-green-500 font-black shrink-0">
-                  {'>'}
-                </span>
-                <span>
-                  Artigos produzidos pela liga{' '}
-                  <span className="text-gray-500 text-base lg:text-lg">
-                    (em breve!)
-                  </span>
-                </span>
-              </li>
-            </ul>
-            <div className="mt-2 flex justify-center sm:justify-start">
-              <BotãoGamer href="#inicio" texto="RESTART"></BotãoGamer>
-            </div>
-          </div>
-          <div className="flex justify-center lg:justify-end">
+          <h3 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-left leading-tight md:col-start-1 md:row-start-1">
+            Aqui você pode encontrar...
+          </h3>
+
+          <div className="flex justify-center lg:justify-end md:col-start-2 md:row-start-1 md:row-span-3">
             <Image
-              src="/icon.png"
+              src={poster}
               alt="LAJE"
               width={400}
               height={375}
-              className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain bg-black rounded-3xl sm:rounded-4xl p-4"
+              className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain bg-green-300 rounded-3xl sm:rounded-4xl p-2"
             />
+          </div>
+
+          <ul className="flex flex-col gap-4 lg:gap-6 text-lg lg:text-xl xl:text-2xl font-sans md:col-start-1 md:row-start-2">
+            <li className="flex items-start gap-3">
+              <span className="text-green-500 font-black shrink-0">
+                {'>'}
+              </span>
+              <span>
+                Últimas notícias da liga{' '}
+                <span className="text-gray-500 text-base lg:text-lg">
+                  (em breve!)
+                </span>
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-green-500 font-black shrink-0">
+                {'>'}
+              </span>
+              <span>Todos os jogos e eventos que a LAJE esteve presente</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-green-500 font-black shrink-0">
+                {'>'}
+              </span>
+              <span>
+                Artigos produzidos pela liga{' '}
+                <span className="text-gray-500 text-base lg:text-lg">
+                  (em breve!)
+                </span>
+              </span>
+            </li>
+          </ul>
+
+          <div className="mt-2 flex justify-center sm:justify-start md:col-start-1 md:row-start-3">
+            <BotãoGamer href="#inicio" texto="RESTART"></BotãoGamer>
           </div>
         </div>
       </div>
